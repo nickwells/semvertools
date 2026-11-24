@@ -6,7 +6,7 @@ import (
 	"testing"
 
 	"github.com/nickwells/semver.mod/v3/semver"
-	"github.com/nickwells/testhelper.mod/v2/testhelper"
+	"github.com/nickwells/testhelper.mod/v3/testhelper"
 )
 
 type TC struct {

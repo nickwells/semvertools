@@ -6,22 +6,14 @@ import (
 	"path/filepath"
 	"testing"
 
-	"github.com/nickwells/testhelper.mod/v2/testhelper"
+	"github.com/nickwells/testhelper.mod/v3/testhelper"
 )
 
-const (
-	testDataDir      = "testdata"
-	chkResultsSubDir = "checkResults"
-)
-
-var gfc = testhelper.GoldenFileCfg{
-	DirNames:    []string{testDataDir, chkResultsSubDir},
-	Sfx:         "txt",
-	UpdFlagName: "upd-chk-results",
-}
+var gfc = testhelper.GoldenFileCfg{ID: "checkResults"}
 
 func init() {
 	gfc.AddUpdateFlag()
+	gfc.AddKeepBadResultsFlag()
 }
 
 func TestMakeSlice(t *testing.T) {
@@ -88,7 +80,7 @@ func TestMakeSlice(t *testing.T) {
 
 	for _, tc := range testCases {
 		prog := &prog{}
-		fName := filepath.Join(testDataDir, "semvers", tc.Name+".txt")
+		fName := filepath.Join("testdata", "semvers", tc.Name+".txt")
 
 		f, err := os.Open(fName) //nolint:gosec
 		if err != nil {
